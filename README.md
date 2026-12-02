@@ -1,6 +1,12 @@
 # 90-Day FTD Deposit LTV
 
-Модель прогнозує суму депозитів гравця за період з 1-го по 90-й день від FTD.
+Модель прогнозує суму депозитів гравця за період з 1-го по 90-й день від FTD, маючи дані активности за перші 28 днів від FTD.
+Використовується Extremely Randomized Trees machine learning model for regression.
+Вхідні дані (за замовченням): 
+- `data/history.csv` для навчання моделі;
+- `data/dataset.csv` для створення прогнозу;
+Результат (за замовченням):
+- `data/ltv_forecast.csv`
 
 ## Запуск
 
@@ -10,7 +16,7 @@ python -m venv .venv
 pip install -r requirements.txt
 
 python train.py --input data/history.csv --output-dir artifacts
-python predict.py --input data/history.csv --model artifacts/ltv_model.joblib --output ltv_forecast.csv
+python predict.py --input data/dataset.csv --model artifacts/ltv_model.joblib --output ltv_forecast.csv
 ```
 
 ## Формат CSV
@@ -22,9 +28,9 @@ python predict.py --input data/history.csv --model artifacts/ltv_model.joblib --
 - тип події: `event_type`, `type`, `action`, `category`, `activity_type`, `payment_type`;
 - сума депозиту: `deposit_amount`, `amount`, `deposit_sum`, `sum`, `payment_amount`.
 
-Колонка `ftd_date` не читається з CSV. Дату FTD обчислюють як дату першої депозитної або платіжної події гравця.
+Колонка `ftd_date` не читається з CSV. Дату FTD автоматично обчислюємо як дату першої депозитної або платіжної події гравця.
 
-Для щоденного агрегованого файлу `data/history.csv` підтримуються:
+Для щоденного агрегованого файлу `data/history.csv` та `data/dataset.csv` підтримуються:
 
 - `date` — дата агрегації;
 - `user_id` — ID гравця;
