@@ -2,9 +2,11 @@
 
 Модель прогнозує суму депозитів гравця за період з 1-го по 90-й день від FTD, маючи дані активности за перші 28 днів від FTD.
 Використовується Extremely Randomized Trees machine learning model for regression.
+
 Вхідні дані (за замовченням): 
 - `data/history.csv` для навчання моделі;
 - `data/dataset.csv` для створення прогнозу;
+
 Результат (за замовченням):
 - `data/ltv_forecast.csv`
 
