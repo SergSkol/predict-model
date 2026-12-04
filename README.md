@@ -42,3 +42,9 @@ python predict.py --input data/dataset.csv --model artifacts/ltv_model.joblib --
 
 Числові ознаки автоматично агрегуються на 7, 14, 21 і 28 днів від FTD.
 Навчання враховує лише гравців із повним 90-дним спостереженням.
+
+## Visual
+
+\visual
+
+Tableau Dashboard (https://public.tableau.com/app/profile/sergiy.shkolnik/viz/predict-model-dashboard/Dashboard)
